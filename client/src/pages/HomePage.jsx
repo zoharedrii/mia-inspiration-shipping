@@ -89,7 +89,7 @@ export default function HomePage() {
               🛍️
             </div>
             <div>
-              <h3 className="font-bold text-gray-900">הזמנות איסוף</h3>
+              <h3 className="font-bold text-gray-900">איסוף מהסניף</h3>
               <p className="text-sm text-gray-500 mt-1">
                 אישור הגעה של הזמנות לקוחות לסניף
               </p>

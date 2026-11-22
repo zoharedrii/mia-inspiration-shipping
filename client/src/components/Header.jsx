@@ -24,7 +24,7 @@ const MENU_ITEMS = {
   home:    { label: 'דף הבית',         icon: '🏠', to: '/' },
   create:  { label: 'יצירת משלוח',     icon: '➕', to: '/shipments/new' },
   list:    { label: 'רשימת משלוחים',   icon: '📋', to: '/shipments' },
-  pickup:  { label: 'הזמנות איסוף',    icon: '🛍️', to: '/pickup-orders' },
+  pickup:  { label: 'איסוף מהסניף',     icon: '🛍️', to: '/pickup-orders' },
   reports: { label: 'דוחות וניתוחים',  icon: '📊', to: '/reports' },
   users:   { label: 'ניהול משתמשים',   icon: '👥', to: '/users' },
 };

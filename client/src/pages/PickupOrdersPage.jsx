@@ -154,7 +154,7 @@ export default function PickupOrdersPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-6 space-y-5">
       <header>
-        <h1 className="text-2xl font-bold text-gray-900">הזמנות איסוף</h1>
+        <h1 className="text-2xl font-bold text-gray-900">איסוף מהסניף</h1>
         <p className="text-gray-600 mt-1 text-sm">
           סרקי את המדבקה או לחצי "התקבל" כשההזמנה מגיעה לסניף. כשהלקוחה אוספת - לחצי "לקוחה אספה".
         </p>
