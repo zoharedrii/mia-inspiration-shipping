@@ -14,7 +14,7 @@
 //   PICKUP_API_KEY - המפתח הסודי (סוד, מוגדר דרך wrangler secret put)
 
 import { httpError } from '../lib/http.js';
-import { sendSms } from './sms.js';
+import { sendSms, normalizeIsraeliPhone } from './sms.js';
 import { buildPickupLink } from './pickupLink.js';
 
 // שמות סטטוסים בעברית - להודעות שגיאה ברורות לעובדת בסניף
@@ -238,6 +238,24 @@ function toFriendlyError(status, data) {
 }
 
 /**
+ * האם מותר לשלוח SMS ללקוחה עם הטלפון הזה?
+ * - PICKUP_SMS_ENABLED = "1": מותר לכולן.
+ * - אחרת, מצב בדיקה: מותר רק לטלפונים שב-PICKUP_SMS_TEST_PHONES
+ *   (סוד, רשימה מופרדת בפסיקים, למשל "0521234567,0547654321").
+ */
+export function isSmsAllowed(env, phone) {
+  if (env.PICKUP_SMS_ENABLED === '1') {
+    return true;
+  }
+  const customerPhone = normalizeIsraeliPhone(phone);
+  if (!env.PICKUP_SMS_TEST_PHONES || !customerPhone) {
+    return false;
+  }
+  const testPhones = env.PICKUP_SMS_TEST_PHONES.split(',').map(normalizeIsraeliPhone);
+  return testPhones.includes(customerPhone);
+}
+
+/**
  * הסניף מאשר שההזמנה הגיעה:
  * 1. מעדכנים את מערכת האיסוף (היא לא שולחת SMS כשהבקשה מגיעה מאיתנו)
  * 2. שומרים רשומה אצלנו
@@ -281,9 +299,10 @@ export async function receiveOrder(env, orderNumber, pickupBranchId, actorName) 
     )
     .run();
 
-  // SMS ללקוחה כבוי כרגע (החלטה 19.11) - יופעל בעתיד עם PICKUP_SMS_ENABLED = "1"
+  // SMS ללקוחה: פעול לכולן עם PICKUP_SMS_ENABLED = "1",
+  // או במצב בדיקה רק לטלפונים שב-PICKUP_SMS_TEST_PHONES
   let smsStatus = 'disabled';
-  if (env.PICKUP_SMS_ENABLED === '1') {
+  if (isSmsAllowed(env, data.customer_phone)) {
     smsStatus = await sendArrivalSms(env, savedOrderNumber);
   } else {
     await env.DB
