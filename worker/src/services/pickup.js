@@ -148,15 +148,14 @@ export async function getNotification(db, orderNumber) {
 }
 
 /**
- * נוסח ה-SMS ללקוחה (אושר בתוכנית).
+ * נוסח ה-SMS ללקוחה - גרסה קצרה (אושרה 22.11), כ-2 מקטעי SMS במקום 3.
  */
 function buildArrivalMessage(customerName, orderNumber, branchName, link) {
   const firstName = String(customerName || '').split(' ')[0];
   return (
-    `היי ${firstName}, ההזמנה שלך (#${orderNumber}) מחכה לך בסניף ${branchName} 🛍️\n` +
-    `כשתגיעי לאסוף, אשרי את האיסוף בלינק:\n` +
-    `${link}\n` +
-    `צוות Mia Inspiration`
+    `היי ${firstName}, הזמנה #${orderNumber} מחכה לך בסניף ${branchName} 🛍️\n` +
+    `אחרי האיסוף אשרי כאן: ${link}\n` +
+    `Mia Inspiration`
   );
 }
 
