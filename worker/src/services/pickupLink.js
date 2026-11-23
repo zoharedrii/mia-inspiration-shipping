@@ -5,7 +5,8 @@
 //
 // משתני סביבה:
 //   PICKUP_LINK_SECRET - סוד, מוגדר דרך `wrangler secret put PICKUP_LINK_SECRET`
-//   PUBLIC_API_URL     - הכתובת הציבורית של ה-Worker (wrangler.toml)
+//   PUBLIC_API_URL     - הכתובת שממנה נבנה הלינק (wrangler.toml). מאז 22.11 זו כתובת האתר
+//                        (pages.dev), שמעבירה את /p לשרת - כי חלק מהטלפונים חוסמים workers.dev
 
 const SIGNATURE_LENGTH = 12;
 

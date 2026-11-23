@@ -6,10 +6,12 @@
 import axios from 'axios';
 import { TOKEN_KEY } from '../context/AuthContext.jsx';
 
-// בפיתוח מקומי: /api מנותב דרך Vite proxy ל-localhost:3001
-// בפרודקשן (Cloudflare Pages): VITE_API_BASE_URL מצביע על ה-Worker החי
+// תמיד /api באותה כתובת של האתר:
+// בפיתוח מקומי - Vite proxy מעביר ל-localhost:3001
+// בפרודקשן (Cloudflare Pages) - functions/api מעביר ל-Worker (שרת-לשרת),
+// כדי שטלפונים שחוסמים workers.dev יוכלו להתחבר (22.11).
 const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || '/api',
+  baseURL: '/api',
   timeout: 30_000,
   headers: {
     'Content-Type': 'application/json',
