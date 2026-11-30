@@ -16,6 +16,7 @@
 import { httpError } from '../lib/http.js';
 import { sendSms, normalizeIsraeliPhone } from './sms.js';
 import { buildPickupLink } from './pickupLink.js';
+import { shortenLink } from './shortLink.js';
 
 // שמות סטטוסים בעברית - להודעות שגיאה ברורות לעובדת בסניף
 const STATUS_LABELS = {
@@ -177,7 +178,9 @@ export async function sendArrivalSms(env, orderNumber) {
   if (!row.customer_phone) {
     smsStatus = 'no_phone';
   } else {
-    const link = await buildPickupLink(env, row.order_number);
+    // הלינק המלא מקוצר ב-Bitly, כדי שלא תופיע בהודעה הכתובת של המערכת
+    const fullLink = await buildPickupLink(env, row.order_number);
+    const link = await shortenLink(env, fullLink);
     const message = buildArrivalMessage(row.customer_name, row.order_number, row.branch_name, link);
     const result = await sendSms(env, row.customer_phone, message);
     smsStatus = result.ok ? 'sent' : 'failed';

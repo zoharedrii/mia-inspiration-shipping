@@ -31,7 +31,8 @@ ORIAN_CONSIGNEE = "1363866"
 # המפתח הסודי PICKUP_API_KEY מוגדר דרך `wrangler secret put PICKUP_API_KEY`.
 PICKUP_API_URL = "https://branch-pickup-worker.erel-162.workers.dev"
 # כתובת האתר (pages.dev) - בונים ממנה את הלינק ללקוחה ב-SMS (/p/...). האתר מעביר /p לשרת.
-# סודות נוספים להזמנות איסוף: FLASHY_API_KEY (שליחת SMS), PICKUP_LINK_SECRET (חתימת הלינק).
+# סודות נוספים להזמנות איסוף: FLASHY_API_KEY (שליחת SMS), PICKUP_LINK_SECRET (חתימת הלינק),
+# BITLY_TOKEN (קיצור הלינק ב-SMS; בלעדיו נשלח הלינק המלא).
 PUBLIC_API_URL = "https://mia-shipping-frontend.pages.dev"
 # SMS ללקוחה כשהסניף מאשר "התקבל". "1" = פעיל (הופעל 23.11.2026 אחרי בדיקה), "0" = כבוי.
 PICKUP_SMS_ENABLED = "1"
