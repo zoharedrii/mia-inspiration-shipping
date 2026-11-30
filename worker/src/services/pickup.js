@@ -178,7 +178,7 @@ export async function sendArrivalSms(env, orderNumber) {
   if (!row.customer_phone) {
     smsStatus = 'no_phone';
   } else {
-    // הלינק המלא מקוצר ב-Bitly, כדי שלא תופיע בהודעה הכתובת של המערכת
+    // הלינק המלא מקוצר ב-TinyURL, כדי שלא תופיע בהודעה הכתובת של המערכת
     const fullLink = await buildPickupLink(env, row.order_number);
     const link = await shortenLink(env, fullLink);
     const message = buildArrivalMessage(row.customer_name, row.order_number, row.branch_name, link);
